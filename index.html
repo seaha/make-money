@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>证件照工厂 · AI 一键换底色</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="logo">证件照<span class="logo-dot">工厂</span></div>
+    <div class="header-actions">
+      <button class="btn-pro" id="unlockBtn">去水印 ¥4.90</button>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <div class="tool-layout">
+
+    <!-- ===== Left: Controls ===== -->
+    <div class="panel-controls">
+      <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">📷</div>
+        <p class="upload-text">点击上传照片</p>
+        <p class="upload-hint">支持 JPG / PNG，建议正面免冠照</p>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+
+      <div class="control-section" id="editSection" style="display:none">
+        <div class="ctrl-row">
+          <label class="ctrl-label">证件照尺寸</label>
+          <select id="sizeSelect">
+            <option value="1cun">1寸 (25×35mm)</option>
+            <option value="2cun">2寸 (35×49mm)</option>
+            <option value="xiaoyicun">小一寸 (22×32mm)</option>
+            <option value="dayicun">大一寸 (33×48mm)</option>
+            <option value="custom">自定义</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row" id="customSizeRow" style="display:none">
+          <span class="ctrl-label">宽 <input type="number" id="customW" class="size-input" value="25" min="10" max="100"> mm</span>
+          <span class="ctrl-label">高 <input type="number" id="customH" class="size-input" value="35" min="10" max="100"> mm</span>
+        </div>
+
+        <div class="ctrl-row">
+          <label class="ctrl-label">背景颜色</label>
+          <div class="color-toggles">
+            <button class="color-btn active" data-color="#ffffff" style="background:#fff;border:2px solid #d2d2d7">白</button>
+            <button class="color-btn" data-color="#4a90d9" style="background:#4a90d9">蓝</button>
+            <button class="color-btn" data-color="#e74c3c" style="background:#e74c3c">红</button>
+          </div>
+        </div>
+
+    <div class="ctrl-row">
+      <label class="ctrl-label">抠图方式</label>
+      <div class="toggle-group" id="modeGroup">
+        <button class="toggle-btn active" data-mode="ai">AI 智能</button>
+        <button class="toggle-btn" data-mode="manual">手动</button>
+      </div>
+    </div>
+
+    <div class="ctrl-row" id="manualHint" style="display:none">
+      <p class="hint-text">👆 点击预览图中背景区域<br>自动检测并替换颜色</p>
+    </div>
+
+    <div class="ctrl-row">
+      <label class="ctrl-label">加正装</label>
+      <div class="toggle-group">
+        <button class="toggle-btn active" data-suit="none">无</button>
+        <button class="toggle-btn" data-suit="shirt">白衬衫</button>
+      </div>
+    </div>
+
+        <button class="btn btn-primary btn-block" id="processBtn">✨ AI 自动抠图</button>
+
+        <div class="ctrl-row">
+          <button class="btn btn-block btn-export" id="exportBtn">⬇ 导出图片</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Right: Preview ===== -->
+    <div class="panel-preview">
+      <div class="preview-header">
+        <h2>预览</h2>
+        <span class="status-badge" id="statusBadge">等待上传</span>
+      </div>
+      <div class="preview-stage" id="previewStage">
+        <div class="preview-placeholder" id="placeholder">
+          <div class="placeholder-icon">🪪</div>
+          <p>上传照片后开始编辑</p>
+        </div>
+        <canvas id="previewCanvas" style="display:none"></canvas>
+      </div>
+      <div class="preview-info" id="previewInfo" style="display:none">
+        <span id="sizeInfo"></span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== Unlock Modal ===== -->
+<div class="modal-overlay" id="unlockModal">
+  <div class="modal-box">
+    <h2>解锁全部功能</h2>
+    <p class="modal-desc">免费版导出带水印，付费后去水印 + 高清导出</p>
+    <div class="modal-price">¥<span class="price-big">4.90</span></div>
+    <p class="modal-sub">一次性购买，永久使用</p>
+    <button class="btn btn-primary btn-block btn-lg" id="payBtn">💳 立即解锁</button>
+    <button class="btn btn-ghost btn-block" id="modalCancel">继续使用免费版</button>
+  </div>
+</div>
+
+<!-- ===== AI Loading Overlay ===== -->
+<div class="modal-overlay" id="aiLoading">
+  <div class="modal-box modal-center">
+    <div class="spinner"></div>
+    <p class="modal-loading-text">正在加载 AI 模型...<br><span class="loading-hint">首次加载约 3-5 秒</span></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="app-footer">证件照工厂 · 免费版带水印 · 付费去水印 ¥4.90</footer>
+
+<script src="models/selfie_segmentation.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
